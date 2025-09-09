@@ -1,0 +1,12 @@
+name: vllm_agent
+description: A helpful assistant running on a self-hosted vLLM endpoint
+model:
+  type: lite_llm
+  params:
+    model: hosted_vllm/Qwen3-235B-A22B-GPTQ-Int4
+    api_base: http://ai-poc.corp.ia/vllm/v1
+    api_key: EMPTY
+sub_agents:
+  - app.agent.add_agent.agent
+tools:
+  - app.tools.add.calculate_sum
